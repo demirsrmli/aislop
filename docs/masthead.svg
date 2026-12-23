@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 288" role="img" aria-labelledby="title">
+  <title id="title">AI Slop</title>
+  <rect width="1280" height="288" fill="#ff3500"/>
+  <text x="41" y="208" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="246" textLength="710" lengthAdjust="spacingAndGlyphs" letter-spacing="-17">AI Slop</text>
+  <defs><path id="mark" d="M1091 291 1038 490H973C886 428 774 388 667 388 593 388 543 409 543 452 543 484 602 486 771 516 933 544 1074 570 1074 720 1074 797 1026 866 953 916 918 940 912 969 924 1013 944 1083 906 1116 865 1116 819 1116 794 1081 803 1020 808 985 786 967 728 978 541 1016 295 981 164 914L226 689 330 706C420 774 515 806 626 806 709 806 770 797 770 749 770 718 716 717 579 696 373 665 238 625 238 496 238 353 405 209 735 209 874 209 1005 235 1091 291Z"/></defs>
+  <g transform="translate(796 -9) scale(.232)" fill="#ff3500" stroke="black" stroke-width="9">
+    <use xlink:href="#mark"/>
+    <use xlink:href="#mark" x="202"/>
+    <use xlink:href="#mark" x="404"/>
+    <use xlink:href="#mark" x="606"/>
+    <use xlink:href="#mark" x="808" fill="black"/>
+  </g>
+</svg>
