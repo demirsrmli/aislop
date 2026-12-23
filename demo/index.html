@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Slop — Design playground</title>
+  <link rel="icon" href="../skills/ai-slop/assets/logo.svg">
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="../skills/ai-slop/assets/slop.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+<header>
+  <h1><img width="38" height="38" src="../skills/ai-slop/assets/logo.svg" alt="">AI Slop</h1>
+  <fieldset>
+    <legend>Intensity</legend>
+    <label><input type="radio" name="level" value="0">Original</label>
+    <label><input type="radio" name="level" value="1">Light</label>
+    <label><input type="radio" name="level" value="2">Classic</label>
+    <label><input type="radio" name="level" value="3" checked>Full</label>
+  </fieldset>
+  <label class="palette">Palette
+    <select id="palette"><option value="aurora">Aurora</option><option value="candy">Candy</option><option value="eclipse">Eclipse</option></select>
+  </label>
+</header>
+<main data-slop="aurora" data-level="3">
+  <article class="slop-card">
+    <div class="eyebrow">
+      <span class="slop-pill"><span class="slop-spark" aria-hidden="true">✦</span> Studio</span>
+      <output class="slop-muted" aria-live="polite"></output>
+    </div>
+    <h2 class="slop-title">Launch <span class="slop-accent">checklist</span></h2>
+    <div class="track" aria-hidden="true"><div class="slop-meter"></div></div>
+    <ul aria-label="Tasks"></ul>
+    <form>
+      <input class="slop-field" type="text" maxlength="100" aria-label="New task" placeholder="What’s next?" required pattern=".*\S.*" autocomplete="off">
+      <button class="slop-action" type="submit">Add task</button>
+    </form>
+  </article>
+</main>
+<footer><span>Demir Sürmeli</span><a href="https://github.com/demirsrmli/aislop">View on GitHub</a></footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+interface:
+  display_name: "AI Slop"
+  short_description: "Deliberately add AI design clichés to any layout"
+  default_prompt: "Use $ai-slop to give this design the full AI slop treatment while keeping all interactions intact."
+  icon_small: "./assets/logo.svg"
+  icon_large: "./assets/logo.svg"

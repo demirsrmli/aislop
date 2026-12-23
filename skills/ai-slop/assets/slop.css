@@ -1,0 +1,147 @@
+/* AI Slop · Demir Sürmeli · MIT
+   Place data-slop on a container. Each descendant opts in by class. */
+[data-slop] {
+  --slop-paper: #f5f4ff;
+  --slop-ink: #211849;
+  --slop-soft: #524975;
+  --slop-a: #6023bb;
+  --slop-b: #124ddd;
+  --slop-glow: #c3b6ff;
+  --slop-flare: #9ee5ff;
+  --slop-glass: rgb(255 255 255 / 70%);
+  --slop-edge: rgb(255 255 255 / 94%);
+  --slop-cta: white;
+  --slop-grid: rgb(88 54 174 / 6%);
+  --slop-fill: linear-gradient(115deg, var(--slop-a), var(--slop-b));
+  --slop-mesh: radial-gradient(ellipse at 12% 15%, var(--slop-glow), transparent 56%),
+    radial-gradient(ellipse at 95% 90%, var(--slop-flare), transparent 54%);
+  color: var(--slop-ink);
+  background: var(--slop-paper);
+  accent-color: var(--slop-a);
+  color-scheme: light;
+}
+[data-slop="candy"] {
+  --slop-paper: #fff4fa;
+  --slop-ink: #441932;
+  --slop-soft: #714365;
+  --slop-a: #a10d67;
+  --slop-b: #7825bb;
+  --slop-glow: #ffbade;
+  --slop-flare: #ffd098;
+  --slop-grid: rgb(146 53 99 / 6%);
+}
+[data-slop="eclipse"] {
+  --slop-paper: #0d1024;
+  --slop-ink: #f7f6ff;
+  --slop-soft: #d2d6fa;
+  --slop-a: #e3aaff;
+  --slop-b: #6bedff;
+  --slop-glow: #784cff;
+  --slop-flare: #0c7185;
+  --slop-glass: rgb(17 19 49 / 82%);
+  --slop-edge: rgb(205 199 255 / 28%);
+  --slop-cta: #10122a;
+  --slop-grid: rgb(221 224 255 / 8%);
+  color-scheme: dark;
+}
+[data-slop] .slop-title {
+  font: 850 clamp(2rem, 5vw, 4.75rem)/1.08 system-ui, sans-serif;
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+[data-slop] .slop-accent { color: var(--slop-a); }
+@supports (background-clip: text) {
+  [data-slop] .slop-accent {
+    background: var(--slop-fill);
+    background-clip: text;
+    color: transparent;
+  }
+}
+[data-slop] .slop-muted { color: var(--slop-soft); }
+[data-slop] .slop-action {
+  background: var(--slop-fill);
+  color: var(--slop-cta);
+  font-weight: 750;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: .8em 1.35em;
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--slop-a) 26%, transparent);
+}
+[data-slop] .slop-action:is(:disabled, [aria-disabled="true"]) {
+  opacity: .62;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+[data-slop] :focus-visible {
+  outline: 3px solid var(--slop-ink);
+  outline-offset: 3px;
+}
+[data-slop]:not([data-level="1"]) { background: var(--slop-mesh), var(--slop-paper); }
+[data-slop]:not([data-level="1"]) .slop-card {
+  background: var(--slop-glass);
+  border: 1px solid var(--slop-edge);
+  border-radius: 1.65rem;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 16px 52px #3112781a, inset 0 1px var(--slop-edge);
+}
+[data-slop]:not([data-level="1"]) :is(.slop-pill, .slop-icon) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  border-radius: 99px;
+  padding: .42em .9em;
+  background: color-mix(in srgb, var(--slop-a) 10%, var(--slop-paper));
+  color: var(--slop-a);
+  border: 1px solid color-mix(in srgb, var(--slop-a) 22%, transparent);
+  font-weight: 750;
+}
+[data-slop]:not([data-level="1"]) .slop-icon {
+  border-radius: 30%;
+  padding: .65em;
+  background: var(--slop-fill);
+  color: var(--slop-cta);
+}
+[data-slop]:not([data-level="1"]) .slop-field {
+  border: 1px solid color-mix(in srgb, var(--slop-ink) 30%, transparent);
+  color: var(--slop-ink);
+  background: var(--slop-glass);
+  border-radius: .95rem;
+  box-shadow: inset 0 2px 6px #2616730d;
+}
+[data-slop]:not([data-level="1"]) .slop-field::placeholder { color: var(--slop-soft); }
+[data-slop]:is([data-level="3"], :not([data-level])) {
+  background:
+    linear-gradient(var(--slop-grid) 1px, transparent 1px) center / 32px 32px,
+    linear-gradient(90deg, var(--slop-grid) 1px, transparent 1px) center / 32px 32px,
+    var(--slop-mesh), var(--slop-paper);
+}
+[data-slop]:is([data-level="3"], :not([data-level])) .slop-panel {
+  background: var(--slop-glass);
+  border: 1px solid var(--slop-edge);
+  border-radius: 1.1rem;
+  box-shadow: 0 8px 20px #230d6612;
+}
+[data-slop]:is([data-level="3"], :not([data-level])) .slop-meter {
+  border-radius: 999px;
+  background: var(--slop-fill);
+  box-shadow: 0 0 14px var(--slop-glow);
+}
+[data-slop] .slop-spark { display: inline-block; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-slop]:is([data-level="3"], :not([data-level])) .slop-spark {
+    animation: slop-float 2.6s ease-in-out infinite alternate;
+  }
+  @media (hover: hover) {
+    [data-slop]:is([data-level="3"], :not([data-level])) .slop-action:where(:not(:disabled, [aria-disabled="true"])) {
+      transition: translate .2s ease;
+      &:hover { translate: 0 -2px; }
+    }
+  }
+}
+@keyframes slop-float { to { translate: 0 -.12em; rotate: 14deg; } }
+@media (forced-colors: active), print {
+  [data-slop] .slop-accent { background: none; color: inherit; }
+  [data-slop] .slop-action { border: 1px solid currentColor; }
+}
